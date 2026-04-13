@@ -1,0 +1,210 @@
+:root {
+    --gold: #d4af37;
+    --royal-black: #0a0a0a;
+    --glow: 0 0 20px rgba(212, 175, 55, 0.5);
+    --card-bg: #1a1a1a;
+}
+
+body {
+    background: var(--royal-black);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.amiri { font-family: 'Amiri', serif; }
+
+#main-hub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 15px 120px 15px;
+    box-sizing: border-box;
+}
+
+.yugi-card {
+    width: 95%;
+    max-width: 400px;
+    height: 150px; 
+    cursor: pointer;
+    transition: 0.4s;
+    perspective: 1000px;
+    flex-shrink: 0;
+}
+
+.yugi-card:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 10px var(--gold));
+}
+
+.card-inner {
+    display: flex; 
+    background: var(--card-bg);
+    height: 100%;
+    border-radius: 12px;
+    border: 2px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-photo {
+    width: 35%;
+    height: 100%;
+    object-fit: cover;
+    border-left: 2px solid var(--gold);
+}
+
+.card-content {
+    width: 65%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: right;
+}
+
+.card-content h2 { font-size: 1.2rem; color: var(--gold); margin: 0 0 5px 0; }
+.card-content p { font-size: 0.85rem; opacity: 0.8; margin: 0; }
+
+.full-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.98);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.active-card {
+    background: #111;
+    width: 95%;
+    max-width: 600px;
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--glow);
+    text-align: center;
+    position: relative;
+}
+
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.problem-icon {
+    background: #1a1a1a;
+    border: 1px solid var(--gold);
+    padding: 15px 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.problem-icon span { font-size: 2rem; margin-bottom: 8px; }
+.problem-icon:hover { background: var(--gold); color: black; }
+
+.penalty-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 15px;
+    max-width: 95%;
+}
+.ball {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #333;
+    border: 1px solid var(--gold);
+}
+.ball.goal { background: #27ae60; box-shadow: 0 0 8px #27ae60; }
+.ball.miss { background: #c0392b; box-shadow: 0 0 8px #c0392b; }
+
+.opt-btn {
+    display: block;
+    width: 100%;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--gold);
+    padding: 12px;
+    margin: 8px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.opt-btn:hover { background: var(--gold); color: black; }
+
+.write-input {
+    width: 100%;
+    padding: 12px;
+    background: #222;
+    border: 1px solid var(--gold);
+    color: white;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.confirm-btn {
+    background: var(--gold);
+    color: black;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.royal-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: black;
+    border-top: 2px solid var(--gold);
+    padding: 8px 0;
+    overflow: hidden;
+    z-index: 900;
+}
+.ticker { display: inline-block; white-space: nowrap; animation: slide 25s linear infinite; }
+.gold-text { color: var(--gold); font-weight: bold; font-size: 0.9rem; }
+@keyframes slide { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+.back-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--gold);
+    color: black;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    z-index: 1001;
+}
+.hidden { display: none !important; }

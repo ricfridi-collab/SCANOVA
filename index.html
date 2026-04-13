@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEM ELITE ARENA | DR.CHOUIDIRA MOHAMED</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="main-hub">
+        <div class="yugi-card" onclick="startDuel('history', 20)">
+            <div class="card-inner">
+                <img src="https://images.unsplash.com/photo-1572375992501-4b0892d50c69?w=500" class="card-photo">
+                <div class="card-content"><h2 class="amiri">تحدي التاريخ</h2><p>20 سؤالاً عشوائياً</p></div>
+            </div>
+        </div>
+
+        <div class="yugi-card" onclick="startDuel('geo', 20)">
+            <div class="card-inner">
+                <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=500" class="card-photo">
+                <div class="card-content"><h2 class="amiri">تحدي الجغرافيا</h2><p>20 سؤالاً عشوائياً</p></div>
+            </div>
+        </div>
+
+        <div class="yugi-card" onclick="startDuel('all', 100)">
+            <div class="card-inner">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500" class="card-photo">
+                <div class="card-content"><h2 class="amiri">TEST BEM</h2><p>100 سؤال مصيري</p></div>
+            </div>
+        </div>
+
+        <div class="yugi-card" onclick="openStrategyMenu()">
+            <div class="card-inner">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500" class="card-photo">
+                <div class="card-content"><h2 class="amiri">استراتيجية النجاح</h2><p>حلول المشكلات</p></div>
+            </div>
+        </div>
+    </main>
+
+    <section id="strategy-overlay" class="full-overlay hidden">
+        <button class="back-btn amiri" onclick="closeStrategy()"> عودة</button>
+        <div class="active-card" id="strategy-card-box"></div>
+    </section>
+
+    <section id="arena-overlay" class="full-overlay hidden">
+        <button class="back-btn amiri" onclick="closeArena()"> انسحاب</button>
+        <div id="penalty-bar" class="penalty-bar"></div>
+        <div class="active-card">
+            <span id="q-counter" style="color:var(--gold); font-weight:bold"></span>
+            <h3 id="q-text" class="amiri" style="font-size: 1.3rem; margin: 15px 0;"></h3>
+            <div id="answer-area"></div>
+        </div>
+    </section>
+
+    <footer class="royal-footer">
+        <div class="ticker">
+            <span class="gold-text">DESIGNED BY DR.CHOUIDIRA MOHAMED • لقد ساهمت في شراء سيارة الإسعاف 🚑 • DESIGNED BY DR.CHOUIDIRA MOHAMED</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
